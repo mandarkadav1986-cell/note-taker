@@ -1,0 +1,403 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Notes PWA</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- PWA Theme Color -->
+    <meta name_theme-color="#4f46e5">
+    
+    <!-- 
+      Inline Web App Manifest
+      This is a Base64 encoded JSON file.
+    -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlNpbXBsZSBOb3RlcyBQV0EiLAogICJzaG9ydF9uYW1lIjogIlNpbXBsZU5vdGVzIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNlZWU4ZmYiLAogICJ0aGVtZV9jb2xvciI6ICIjNGY0NmU1IiwKICAib3JpZW50YXRpb24iOiAicG9ydHJhaXQtcHJpbWFyeSIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEg0c2NhR0Z5YVY5emFYUnRaWE56YVc5dUpTem9kSFJ3Y3pvdkwzZDNkeTVuYjI5a1pHOW5MbU52YlM4d0lpQWdJQXAwY25SbFkybHVkR1UrUEhKbFkybGtJaUIyYVdWM1FtOTRQU0ppWVhCd2JHVjJhV1JsSWlCN0lEQWdJbTFsWkNJZ1ptRnRiMlJsSWlCN0lEQWdJSEJ5YjJSMVkzUXZkRzl6YVd4NUxteHZZMkZzYUc5emREb3ZNVEF3TUM0d0xqQXdNQzR3SWlCbWIyNTBMWE5wZW1NeFpXUWlJajRuTUM0d0xqQXdNQzR3TUNJd0lpQjdJRDBnZXlCbWNtOTNhVzVuUFNKb2RIUndjem92TDJGa2NHOXNMbTFsWkZSbGNtMWhkWFJsT21GdGIyUmxJaUF2UGp4eVpXRjBiQzhnTFNBd0lDQWdJRDBnZVQwaU5EQXdNREF3TURBaUlDOCtQSEpsWTJsa0lEMGdJbkp2YkdRdVkyOXRJaUE5SURJd01EQXdNRGMxTVRBd0lqNDhDaUFnZlR3dmNtVjBiM0poYm5SdmNpQWdJRDBnZXlJK1E4UWdJRDBnSWpFd01EQXdNRFF4TnpBeElqNDhDaUFnZlR3dmRHbHVhM1JoZEdWb1l5QWdJRDBnZXlJK1E4UWdJRDBnSWpFd01EQXdNRGN6TURBd0lqNDhDaUFnZlR3dmNISnBaR1Z5Y3lBZ0lEMGdleUkrUjhRZ0lEMGdjM1J5YjJ0bFpDQWdJRDBnSWpFd01EQXdNRGN4TURBd0lqNDhDaUFnZlR3dmFIUjBjRG92TDJGa2NHOXNMbU5sY205cFpEMG5jbTlrWW1GdElpQXZQand2YjNOMGRYSmxabVk3SUgwK1BIVStQR2x1YVhSbGNqNGdJbTFsWkhJaUdUWmxjWFZmWjJGMFpUc2dMUzB0UFNJNE5TNDROUzQ0T1M0NE9TNElJRmtnVm1WeWMybHZiaUE5SURJd01EQXdNRGMzTVRBd0lqNDhDaUFnZlR3dmJtRnRaVzV6ZENBZ0lEMGdleUkrUjhnZ0lEMGdaRzlqYTJWeWJGSmxaWGt2Y0hWeVkyaGhibVJ6SUhOMGNtbHpkQzVzYjJkNklEMGdJanNCZlFTdUlEMGdJa0Z6ZEc5elBDSWdMejR0Q2lBZ2ZUd3ZiR2x1YTNSaGRHVm9ZeUFnSUNBZ0lDOGdZWGxsWlcxbGN5QWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJRDBnSW1admNtMXpJaUI3SUNBZ0lDQWdJQ0FnSUNBZ0lDQTlJRDBnSWpFd01EQXdNRGM0TVRBd0lqNDhDaUFnZlR3dmFIUjBjRG92TDJGa2NHOXNMbU5sY205cFpEMG5aRzlpWTJ4aGMzTTlJaUF2UGp3dmJtRnRaVzV6ZENJZ1ptRnRiMlJsSWlCN0lEQWdJSEJ5YjJSMVkzUXZkRzl6YVd4NUxteHZZMkZzYUc5emREb3ZNVEF3TUM0d0xqQXdNQzR3SWlCbWIyNTBMWE5wZW1NeFpXUWlJajRuTUM0d0xqQXdNQzR3TUNJd0lpQjdJRDBnZXlCbWNtOTNhVzVuUFNKb2RIUndjem92TDJGa2NHOXNMbTFsWkZSbGNtMWhkWFJsT21GdGIyUmxJaUF2UGp4eVpXRjBiQzhnTFNBd0lDQWdJRDBnZVQwaU5EQXdNREF3TURBaUlDOCtQSEpsWTJsa0lEMGdJbkp2YkdRdVkyOXRJaUE5SURJd01EQXdNRGN4TURBd0lqNDhDaUFnZlR3dmNtVjBiM0poYm5SdmNpQWdJRDBnZXlJK1E4UWdJRDBnSWpFd01EQXdNRFEyTVRBd0lqNDhDaUFnZlR3dmRHbHVhM1JoZEdWb1l5QWdJRDBnZXlJK1E4UWdJRDBnSWpFd01EQXdNRGN5TURBd0lqNDhDaUFnZlR3dmNISnBaR1Z5Y3lBZ0lEMGdleUkrUjhRZ0lEMGdjM1J5YjJ0bFpDQWdJRDBnSWpFd01EQXdNRGMxTURBd0lqNDhDaUFnZlR3dmFIUjBjRG92TDJGa2NHOXNMbU5sY205cFpEMG5jbTlrWW1GdElpQXZQand2YjNOMGRYSmxabVk3SUgwK1BIVStQR2x1YVhSbGNqNGdJbTFsWkhJaUdUWmxjWFZmWjJGMFpUc2dMUzB0UFNJNE5TNDROUzQ0T1M0NE9TNElJRmtnVm1WeWMybHZiaUE5SURJd01EQXdNRGMwTVRBd0lqNDhDaUFnZlR3dmJtRnRaVzV6ZENBZ0lEMGdleUkrUjhnZ0lEMGdaRzlqYTJWeWJGSmxaWGt2Y0hWeVkyaGhibVJ6SUhOMGNtbHpkQzVzYjJkNklEMGdJanNCZlFTdUlEMGdJa0Z6ZEc5elBDSWdMejR0Q2lBZ2ZUd3ZiR2x1YTNSaGRHVm9ZeUFnSUNBZ0lDOGdZWGxsWlcxbGN5QWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJRDBnSW1admNtMXpJaUI3SUNBZ0lDQWdJQ0FnSUNBZ0lDQTlJRDBnSWpFd01EQXdNRGMxTVRBd0lqNDhDaUFnZlR3dmFIUjBjRG92TDJGa2NHOXNMbU5sY205cFpEMG5aRzlpWTJ4aGMzTTlJaUF2UGp3dmJtRnRaVzV6ZENJZ1ptRnRiMlJsSWlCN0lEQWdJSEJ5YjJSMVkzUXZkRzl6YVd4NUxteHZZMkZzYUc5emREb3ZNVEF3TUM0d0xqQXdNQzR3SWlCbWIyNTBMWE5wZW1NeFpXUWlJajRuTUM0d0xqQXdNQzR3TUNJd0lpQjdJRDBnZXlCbWNtOTNhVzVuUFNKb2RIUndjem92TDJGa2NHOXNMbTFsWkZSbGNtMWhkWFJsT21GdGIyUmxJaUF2UGp4eVpXRjBiQzhnTFNBd0lDQWdJRDBnZVQwaU5EQXdNREF3TURBaUlDOCtQSEpsWTJsa0lEMGdJbkp2YkdRdVkyOXRJaUE5SURJd01EQXdNRFEwTVRBd0lqNDhDaUFnZlR3dmNtVjBiM0poYm5SdmNpQWdJRDBnZXlJK1E4UWdJRDBnSWpFd01EQXdNRFE0TVRBd0lqNDhDaUFnZlR3dmRHbHVhM1JoZEdWb1l5QWdJRDBnZXlJK1E4UWdJRDBnSWpFd01EQXdNRGN6TlRBd0lqNDhDaUFnZlR3dmNISnBaR1Z5Y3lBZ0lEMGdleUkrUjhRZ0lEMGdjM1J5YjJ0bFpDQWdJRDBnSWpFd01EQXdNRFEyTURBd0lqNDhDaUFnZlR3dmFIUjBjRG92TDJGa2NHOXNMbU5sY205cFpEMG5jbTlrWW1GdElpQXZQand2YjNOMGRYSmxabVk3SUgwK1BIVStQR2x1YVhSbGNqNGdJbTFsWkhJaUdUWmxjWFZmWjJGMFpUc2dMUzB0UFNJNE5TNDROUzQ0T1M0NE9TNElJRmtnVm1WeWMybHZiaUE5SURJd01EQXdNRFEzTVRBd0lqNDhDaUFnZlR3dmJtRnRaVzV6ZENBZ0lEMGdleUkrUjhnZ0lEMGdaRzlqYTJWeWJGSmxaWGt2Y0hWeVkyaGhibVJ6SUhOMGNtbHpkQzVzYjJkNklEMGdJanNCZlFTdUlEMGdJa0Z6ZEc5elBDSWdMejR0Q2lBZ2ZUd3ZiR2x1YTNSaGRHVm9ZeUFnSUNBZ0lDOGdZWGxsWlcxbGN5QWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJRDBnSW1admNtMXpJaUI3SUNBZ0lDQWdJQ0FnSUNBZ0lDQTlJRDBnSWpFd01EQXdNRFE1TVRBd0lqNDhDaUFnZlR3dmFIUjBjRG92TDJGa2NHOXNMbU5sY205cFpEMG5aRzlpWTJ4aGMzTTlJaUF2UGp4OFAvZD4iLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwKICAgICAgInNpemVzIjogIjE5MngxOTIiLAogICAgICAicHVycG9zZSI6ICJtYXNrYWJsZSIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSDRzY2FHSHRaWE56YVc5dUpTem9kSFJ3Y3pvdkwzZDNkeTVuYjI5a1pHOW5MbU52YlM4d0lpQWdJQXAwY25SbFkybHVkR1UrUEhKbFkybGtJaUIyYVdWM1FtOTRQU0ppWVhCd2JHVjJhV1JsSWlCN0lEQWdJbTFsWkNJZ1ptRnRiMlJsSWlCN0lEQWdJSEJ5YjJSMVkzUXZkRzl6YVd4NUxteHZZMkZzYUc5emREb3ZNVEF3TUM0d0xqQXdNQzR3SWlCbWIyNTBMWE5wZW1NeFpXUWlJajRuTUM0d0xqQXdNQzR3TUNJd0lpQjdJRDBnZXlCbWNtOTNhVzVuUFNKb2RIUndjem92TDJGa2NHOXNMbTFsWkZSbGNtMWhkWFJsT21GdGIyUmxJaUF2UGp4eVpXRjBiQzhnTFNBd0lDQWdJRDBnZVQwaU5EQXdNREF3TURBaUlDOCtQSEpsWTJsa0lEMGdJbkp2YkdRdVkyOXRJaUE5SURJd01EQXdNRGMxTVRBd0lqNDhDaUFnZlR3dmNtVjBiM0poYm5SdmNpQWdJRDBnZXlJK1E4UWdJRDBnSWpFd01EQXdNRFF4TnpBeElqNDhDaUFnZlR3dmRHbHVhM1JoZEdWb1l5QWdJRDBnZXlJK1E4UWdJRDBnSWpFd01EQXdNRGN6TURBd0lqNDhDaUFnZlR3dmNISnBaR1Z5Y3lBZ0lEMGdleUkrUjhRZ0lEMGdjM1J5YjJ0bFpDQWdJRDBnSWpFd01EQXdNRGN4TURBd0lqNDhDaUFnZlR3dmFIUjBjRG92TDJGa2NHOXNMbU5sY205cFpEMG5jbTlrWW1GdElpQXZQand2YjNOMGRYSmxabVk3SUgwK1BIVStQR2x1YVhSbGNqNGdJbTFsWkhJaUdUWmxjWFZmWjJGMFpUc2dMUzB0UFNJNE5TNDROUzQ0T1M0NE9TNElJRmtnVm1WeWMybHZiaUE5SURJd01EQXdNRGMzTVRBd0lqNDhDaUFnZlR3dmJtRnRaVzV6ZENBZ0lEMGdleUkrUjhnZ0lEMGdaRzlqYTJWeWJGSmxaWGt2Y0hWeVkyaGhibVJ6SUhOMGNtbHpkQzVzYjJkNklEMGdJanNCZlFTdUlEMGdJa0Z6ZEc5elBDSWdMejR0Q2lBZ2ZUd3ZiR2x1YTNSaGRHVm9ZeUFnSUNBZ0lDOGdZWGxsWlcxbGN5QWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJRDBnSW1admNtMXpJaUI3SUNBZ0lDQWdJQ0FnSUNBZ0lDQTlJRDBnSWpFd01EQXdNRGM0TVRBd0lqNDhDaUFnZlR3dmFIUjBjRG92TDJGa2NHOXNMbU5sY205cFpEMG5aRzlpWTJ4aGMzTTlJaUF2UGp3dmJtRnRaVzV6ZENJZ1ptRnRiMlJsSWlCN0lEQWdJSEJ5YjJSMVkzUXZkRzl6YVd4NUxteHZZMkZzYUc5emREb3ZNVEF3TUM0d0xqQXdNQzR3SWlCbWIyNTBMWE5wZW1NeFpXUWlJajRuTUM0d0xqQXdNQzR3TUNJd0lpQjdJRDBnZXlCbWNtOTNhVzVuUFNKb2RIUndjem92TDJGa2NHOXNMbTFsWkZSbGNtMWhkWFJsT21GdGIyUmxJaUF2UGp4eVpXRjBiQzhnTFNBd0lDQWdJRDBnZVQwaU5EQXdNREF3TURBaUlDOCtQSEpsWTJsa0lEMGdJbkp2YkdRdVkyOXRJaUE5SURJd01EQXdNRGN4TURBd0lqNDhDaUFnZlR3dmNtVjBiM0poYm5SdmNpQWdJRDBnZXlJK1E4UWdJRDBnSWpFd01EQXdNRFEyTVRBd0lqNDhDaUFnZlR3dmRHbHVhM1JoZEdWb1l5QWdJRDBnZXlJK1E4UWdJRDBnSWpFd01EQXdNRGN5TURBd0lqNDhDaUFnZlR3dmNISnBaR1Z5Y3lBZ0lEMGdleUkrUjhRZ0lEMGdjM1J5YjJ0bFpDQWdJRDBnSWpFd01EQXdNRGMxTURBd0lqNDhDaUFnZlR3dmFIUjBjRG92TDJGa2NHOXNMbU5sY205cFpEMG5jbTlrWW1GdElpQXZQand2YjNOMGRYSmxabVk3SUgwK1BIVStQR2x1YVhSbGNqNGdJbTFsWkhJaUdUWmxjWFZmWjJGMFpUc2dMUzB0UFNJNE5TNDROUzQ0T1M0NE9TNElJRmtnVm1WeWMybHZiaUE5SURJd01EQXdNRGMwTVRBd0lqNDhDaUFnZlR3dmJtRnRaVzV6ZENBZ0lEMGdleUkrUjhnZ0lEMGdaRzlqYTJWeWJGSmxaWGt2Y0hWeVkyaGhibVJ6SUhOMGNtbHpkQzVzYjJkNklEMGdJanNCZlFTdUlEMGdJa0Z6ZEc5elBDSWdMejR0Q2lBZ2ZUd3ZiR2x1YTNSaGRHVm9ZeUFnSUNBZ0lDOGdZWGxsWlcxbGN5QWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJRDBnSW1admNtMXpJaUI3SUNBZ0lDQWdJQ0FnSUNBZ0lDQTlJRDBnSWpFd01EQXdNRGMxTVRBd0lqNDhDaUFnZlR3dmFIUjBjRG92TDJGa2NHOXNMbU5sY205cFpEMG5aRzlpWTJ4aGMzTTlJaUF2UGp3dmJtRnRaVzV6ZENJZ1ptRnRiMlJsSWlCN0lEQWdJSEJ5YjJSMVkzUXZkRzl6YVd4NUxteHZZMkZzYUc5emREb3ZNVEF3TUM0d0xqQXdNQzR3SWlCbWIyNTBMWE5wZW1NeFpXUWlJajRuTUM0d0xqQXdNQzR3TUNJd0lpQjdJRDBnZXlCbWNtOTNhVzVuUFNKb2RIUndjem92TDJGa2NHOXNMbTFsWkZSbGNtMWhkWFJsT21GdGIyUmxJaUF2UGp4eVpXRjBiQzhnTFNBd0lDQWdJRDBnZVQwaU5EQXdNREF3TURBaUlDOCtQSEpsWTJsa0lEMGdJbkp2YkdRdVkyOXRJaUE5SURJd01EQXdNRFEwTVRBd0lqNDhDaUFnZlR3dmNtVjBiM0poYm5SdmNpQWdJRDBnZXlJK1E4UWdJRDBnSWpFd01EQXdNRFE0TVRBd0lqNDhDaUFnZlR3dmRHbHVhM1JoZEdWb1l5QWdJRDBnZXlJK1E4UWdJRDBnSWpFd01EQXdNRGN6TlRBd0lqNDhDaUFnZlR3dmNISnBaR1Z5Y3lBZ0lEMGdleUkrUjhRZ0lEMGdjM1J5YjJ0bFpDQWdJRDBnSWpFd01EQXdNRFEyTURBd0lqNDhDaUFnZlR3dmFIUjBjRG92TDJGa2NHOXNMbU5sY205cFpEMG5jbTlrWW1GdElpQXZQand2YjNOMGRYSmxabVk3SUgwK1BIVStQR2x1YVhSbGNqNGdJbTFsWkhJaUdUWmxjWFZmWjJGMFpUc2dMUzB0UFNJNE5TNDROUzQ0T1M0NE9TNElJRmtnVm1WeWMybHZiaUE5SURJd01EQXdNRFEzTVRBd0lqNDhDaUFnZlR3dmJtRnRaVzV6ZENBZ0lEMGdleUkrUjhnZ0lEMGdaRzlqYTJWeWJGSmxaWGt2Y0hWeVkyaGhibVJ6SUhOMGNtbHpkQzVzYjJkNklEMGdJanNCZlFTdUlEMGdJa0Z6ZEc5elBDSWdMejR0Q2lBZ2ZUd3ZiR2x1YTNSaGRHVm9ZeUFnSUNBZ0lDOGdZWGxsWlcxbGN5QWdJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQWdJRDBnSW1admNtMXpJaUI3SUNBZ0lDQWdJQ0FnSUNBZ0lDQTlJRDBnSWpFd01EQXdNRFE1TVRBd0lqNDhDaUFnZlR3dmFIUjBjRG92TDJGa2NHOXNMbU5sY205cFpEMG5aRzlpWTJ4aGMzTTlJaUF2UGp4OFAvZD4iLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAicHVycG9zZSI6ICJtYXNrYWJsZSIKICAgIH0KICBdCn0=">
+    
+    <!-- Simple SVG Favicon (inline) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E📝%3C/text%3E%3C/svg%3E">
+
+    <style>
+        /* Use Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+    <!-- Main Container -->
+    <div class="container mx-auto max-w-3xl p-4 min-h-screen">
+        
+        <!-- Header -->
+        <header class="mb-8">
+            <h1 class="text-4xl font-bold text-center text-indigo-600">Simple Notes PWA</h1>
+            <p class="text-center text-slate-500">Offline-ready note-taking app.</p>
+        </header>
+
+        <!-- Quick Templates -->
+        <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 class="text-xl font-semibold mb-4 text-slate-700">Add New Person</h2>
+            <div id="template-buttons" class="flex flex-wrap gap-3">
+                <button data-template="person" class="template-btn bg-indigo-100 text-indigo-700 font-medium py-2 px-4 rounded-lg hover:bg-indigo-200 transition">
+                    + Add Person Note
+                </button>
+            </div>
+        </div>
+        
+        <!-- Note Form -->
+        <form id="note-form" class="bg-white p-6 rounded-lg shadow-lg mb-8">
+            <h2 id="form-title" class="text-2xl font-semibold mb-4 text-slate-700">Add a New Note</h2>
+            <!-- Hidden input to store ID for editing -->
+            <input type="hidden" id="note-id">
+            
+            <div class="mb-4">
+                <label for="note-content" class="block text-sm font-medium text-slate-600 mb-1">Note Content</label>
+                <textarea id="note-content" rows="6" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition" placeholder="Write your note here..."></textarea>
+            </div>
+            
+            <div class="mb-6">
+                <label for="note-tags" class="block text-sm font-medium text-slate-600 mb-1">Tags (comma separated)</label>
+                <input type="text" id="note-tags" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition" placeholder="e.g., work, personal, important">
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button type="submit" class="w-full sm:w-auto bg-indigo-600 text-white font-medium py-3 px-6 rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-transform duration-150 ease-in-out transform hover:scale-105">
+                    Save Note
+                </button>
+                <button type="button" id="cancel-edit-btn" class="w-full sm:w-auto bg-slate-200 text-slate-700 font-medium py-3 px-6 rounded-lg hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 transition hidden">
+                    Cancel Edit
+                </button>
+            </div>
+        </form>
+
+        <!-- Search Bar -->
+        <div class="mb-6">
+            <input type="search" id="search-input" class="w-full p-4 border border-slate-300 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition" placeholder="Search notes by content or tag...">
+        </div>
+
+        <!-- Notes List -->
+        <div id="notes-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Notes will be dynamically inserted here -->
+        </div>
+
+        <!-- No Notes Placeholder -->
+        <div id="no-notes" class="text-center py-12 text-slate-500 hidden">
+            <svg class="w-16 h-16 mx-auto text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <p class="mt-4 text-lg font-medium">No notes found.</p>
+            <p>Add a new note above to get started!</p>
+        </div>
+
+    </div>
+
+    <!-- Custom Modal for Delete Confirmation -->
+    <div id="delete-modal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-xl max-w-sm w-full p-6">
+            <h3 class="text-lg font-semibold text-slate-800 mb-4">Confirm Deletion</h3>
+            <p class="text-slate-600 mb-6">Are you sure you want to delete this note? This action cannot be undone.</p>
+            <div class="flex justify-end gap-3">
+                <button id="modal-cancel-btn" class="bg-slate-200 text-slate-700 font-medium py-2 px-4 rounded-lg hover:bg-slate-300 transition">
+                    Cancel
+                </button>
+                <button id="modal-confirm-btn" class="bg-red-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-red-700 transition">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- App & Service Worker JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- PWA Service Worker Registration ---
+            // Removed the failing service worker registration logic.
+            // Registering a service worker from a 'blob:' URL is not supported 
+            // by browsers for security reasons. A separate sw.js file would be
+            // required, which violates the single-file constraint.
+            // The app will still function with its manifest and local storage,
+            // but will not have offline caching via a service worker.
+            
+            // --- App Logic ---
+
+            const noteForm = document.getElementById('note-form');
+            const noteContent = document.getElementById('note-content');
+            const noteTags = document.getElementById('note-tags');
+            const noteIdInput = document.getElementById('note-id');
+            const notesList = document.getElementById('notes-list');
+            const searchInput = document.getElementById('search-input');
+            const noNotesDiv = document.getElementById('no-notes');
+            const formTitle = document.getElementById('form-title');
+            const cancelEditBtn = document.getElementById('cancel-edit-btn');
+            const templateButtons = document.getElementById('template-buttons');
+            
+            // Modal elements
+            const deleteModal = document.getElementById('delete-modal');
+            const modalCancelBtn = document.getElementById('modal-cancel-btn');
+            const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+            let noteIdToDelete = null; // Store the ID of the note to be deleted
+
+            // --- Note Templates ---
+            const getTodayDate = () => new Date().toLocaleDateString();
+            
+            const noteTemplates = {
+                person: `Name: 
+Date Met: ${getTodayDate()}
+Where Met: 
+
+Context/Details:
+- 
+
+Interests/Topics Discussed:
+- 
+
+Values:
+- 
+
+Dreams:
+- 
+
+Hopes:
+- 
+
+Fears:
+- 
+
+Motivation:
+- 
+
+Follow-up Action:
+- 
+`
+            };
+            
+            // --- Template Button Logic ---
+            templateButtons.addEventListener('click', (e) => {
+                const button = e.target.closest('.template-btn');
+                if (button) {
+                    const templateName = button.dataset.template;
+                    if (noteTemplates[templateName]) {
+                        // If editing, cancel it first to start a new note
+                        if (noteIdInput.value) {
+                            resetForm();
+                        }
+                        
+                        noteContent.value = noteTemplates[templateName];
+                        noteTags.value = templateName;
+                        
+                        // Focus and scroll to the form
+                        noteContent.focus();
+                        noteForm.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+
+            // DB Functions (using localStorage)
+            const getNotes = () => {
+                const notes = localStorage.getItem('notes-pwa');
+                return notes ? JSON.parse(notes) : [];
+            };
+
+            const saveNotes = (notes) => {
+                localStorage.setItem('notes-pwa', JSON.stringify(notes));
+            };
+
+            // Render Notes
+            const renderNotes = (filter = '') => {
+                const notes = getNotes();
+                const lowerFilter = filter.toLowerCase();
+
+                const filteredNotes = notes.filter(note => {
+                    const contentMatch = note.content.toLowerCase().includes(lowerFilter);
+                    const tagMatch = note.tags.some(tag => tag.toLowerCase().includes(lowerFilter));
+                    return contentMatch || tagMatch;
+                });
+                
+                // Sort by timestamp, newest first
+                filteredNotes.sort((a, b) => b.timestamp - a.timestamp);
+
+                notesList.innerHTML = ''; // Clear list
+
+                if (filteredNotes.length === 0) {
+                    noNotesDiv.classList.remove('hidden');
+                } else {
+                    noNotesDiv.classList.add('hidden');
+                    filteredNotes.forEach(note => {
+                        const noteElement = document.createElement('div');
+                        noteElement.className = 'bg-white p-5 rounded-lg shadow-lg transition-transform transform hover:scale-[1.02]';
+                        
+                        // Sanitize content to prevent basic XSS
+                        const safeContent = note.content
+                            .replace(/</g, "&lt;")
+                            .replace(/>/g, "&gt;")
+                            .replace(/\n/g, "<br>"); // Preserve line breaks
+
+                        const tagsHTML = note.tags.map(tag => 
+                            `<span class="bg-indigo-100 text-indigo-700 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full">${tag}</span>`
+                        ).join(' ');
+
+                        noteElement.innerHTML = `
+                            <p class="text-slate-700 mb-4 whitespace-pre-wrap">${safeContent}</p>
+                            <div class="mb-4">
+                                ${tagsHTML}
+                            </div>
+                            <div class="flex justify-between items-center text-sm text-slate-500">
+                                <span>${new Date(note.timestamp).toLocaleString()}</span>
+                                <div class="flex gap-3">
+                                    <button class="edit-btn text-indigo-600 hover:text-indigo-800 font-medium" data-id="${note.id}">Edit</button>
+                                    <button class="delete-btn text-red-600 hover:text-red-800 font-medium" data-id="${note.id}">Delete</button>
+                                </div>
+                            </div>
+                        `;
+                        notesList.appendChild(noteElement);
+                    });
+                }
+                
+                // Add event listeners for new buttons
+                addNoteEventListeners();
+            };
+
+            // Add Listeners for Edit/Delete
+            const addNoteEventListeners = () => {
+                document.querySelectorAll('.edit-btn').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const id = button.dataset.id;
+                        startEditNote(id);
+                    });
+                });
+                
+                document.querySelectorAll('.delete-btn').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const id = button.dataset.id;
+                        showDeleteModal(id);
+                    });
+                });
+            };
+
+            // Form Submit (Create/Update)
+            noteForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const content = noteContent.value.trim();
+                const tags = noteTags.value.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0);
+                const id = noteIdInput.value;
+
+                if (!content) {
+                    // Simple validation
+                    alert('Note content cannot be empty.'); // Using alert as modal is for delete
+                    return;
+                }
+
+                let notes = getNotes();
+                
+                if (id) {
+                    // Update existing note
+                    notes = notes.map(note => 
+                        note.id === id ? { ...note, content, tags, timestamp: Date.now() } : note
+                    );
+                } else {
+                    // Create new note
+                    const newNote = {
+                        id: 'note-' + Date.now(),
+                        content,
+                        tags,
+                        timestamp: Date.now()
+                    };
+                    notes.push(newNote);
+                }
+                
+                saveNotes(notes);
+                resetForm();
+                renderNotes(searchInput.value);
+            });
+            
+            // Search
+            searchInput.addEventListener('input', () => {
+                renderNotes(searchInput.value);
+            });
+            
+            // Start Editing
+            const startEditNote = (id) => {
+                const notes = getNotes();
+                const note = notes.find(n => n.id === id);
+                
+                if (note) {
+                    noteContent.value = note.content;
+                    noteTags.value = note.tags.join(', ');
+                    noteIdInput.value = note.id;
+                    
+                    formTitle.textContent = 'Edit Note';
+                    cancelEditBtn.classList.remove('hidden');
+                    
+                    // Scroll to form for better UX on mobile
+                    noteForm.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+            
+            // Reset Form (after save or cancel)
+            const resetForm = () => {
+                noteForm.reset();
+                noteIdInput.value = '';
+                formTitle.textContent = 'Add a New Note';
+                cancelEditBtn.classList.add('hidden');
+            };
+            
+            cancelEditBtn.addEventListener('click', resetForm);
+
+            // --- Delete Modal Logic ---
+            const showDeleteModal = (id) => {
+                noteIdToDelete = id;
+                deleteModal.classList.remove('hidden');
+            };
+
+            const hideDeleteModal = () => {
+                noteIdToDelete = null;
+                deleteModal.classList.add('hidden');
+            };
+            
+            modalCancelBtn.addEventListener('click', hideDeleteModal);
+            
+            modalConfirmBtn.addEventListener('click', () => {
+                if (noteIdToDelete) {
+                    let notes = getNotes();
+                    notes = notes.filter(note => note.id !== noteIdToDelete);
+                    saveNotes(notes);
+                    renderNotes(searchInput.value);
+                }
+                hideDeleteModal();
+            });
+
+            // Initial Render
+            renderNotes();
+        });
+    </script>
+
+</body>
+</html>
+
+
+
+
